@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+def props = new Properties()
+def local = rootProject.file('local.properties')
+if (local.exists()) local.withInputStream { props.load(it) }
+def key = System.getenv('MAPS_API_KEY') ?: props.getProperty('MAPS_API_KEY', '')
+android {
+    namespace 'id.mccibitung.kutuloncat'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'id.mccibitung.kutuloncat'
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName '0.0.1'
+        manifestPlaceholders = [mapsKey: key ?: 'NO_KEY_CONFIGURED']
+        buildConfigField 'boolean', 'HAS_MAPS_KEY', key ? 'true' : 'false'
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'com.google.android.gms:play-services-maps:19.0.0' }
