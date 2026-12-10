@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p dist
           cp app/build/outputs/apk/debug/app-debug.apk dist/KutuLoncat-v0.0.1.apk
-          keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey | grep -E 'SHA1:|SHA256:' > dist/signing-fingerprint.txt
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs dist/KutuLoncat-v0.0.1.apk > dist/signing-fingerprint.txt
       - uses: actions/upload-artifact@v4
         with:
           name: KutuLoncat-v0.0.1
